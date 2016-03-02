@@ -1,4 +1,4 @@
-# Logging basics
+# The main Log object
 The **Log** class is the foundation for all logging with TinyLog. This is where you write and read log entries. In most cases having just one log per application will be sufficient, but you can have as many logs as you like.
 
 ## The default log
@@ -52,6 +52,37 @@ Example: If you have two tables in your SQL Database that serves as log tables, 
             });
 ````
 In the example above the first log writer will only be used for **Error** and **Critical** log entries. The other LogWriter will be used for all other severities.
+
+## Creating log entries
+This is very simple, to create a log entry, simply create an instance of the ``LogEntry`` object and call one of the ``WriteLogEntry()`` methods on the Log. The ``LogEntry`` object contains multiple static _shorthand_ methods, to help you create instances.
+
+### Basic log entry example
+In this example, we use the Create() method on the ``LogEntry``:
+````cs
+            // Create a simple entry with the 'Information' severity
+            TinyLog.Log.Default.WriteLogEntry(LogEntry.Create("My Title", "My Message"));
+
+            // Create a more detailed log entry
+            TinyLog.Log.Default.WriteLogEntry(LogEntry.Create("My Title", "My message", "A source", "An area", LogEntrySeverity.Warning));
+````
+
+### Log entry example with custom data
+In this example, we register some custom data with a warning log entry:
+````cs
+            // Create a warning log entry for a failed login with custom data
+            var UserFailedLogin = new
+            {
+                UserName = "johndoe@example.com",
+                LoginTime = DateTime.Now
+            };
+            TinyLog.Log.Default.WriteLogEntry<object>(LogEntry.Warning("Login failed", "The password was expired", "Login", "/Home/Login"), UserFailedLogin);
+````
+> **Notice:** In order to use the example above, you need to register a ``LogFormatter`` capable of serialized an anonymous object. For example the ``JsonLogFormatter``
+
+
+
+
+
 
 
 
