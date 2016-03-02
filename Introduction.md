@@ -1,4 +1,3 @@
-#Getting Started
 TinyLog is a light-weight, simple and yet very comprehensive and powerful Logging Provider for .NET Applications.
 
 You can [view a live logging demo at http://tinylog.azurewebsites.net](http://tinylog.azurewebsites.net). This demo is based on the MVC Website from the source code.
